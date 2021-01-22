@@ -40,7 +40,7 @@ Nvidia-Docker를 사용하기위해서는
 
 
 
-
+<img src="./img/스크린샷 2021-01-22 오후 2.55.19." width="450px" height="300px" title="px(픽셀) 크기 설정" alt="RubberDuck"></img><br/>
 
 
 
