@@ -50,19 +50,19 @@ bash scripts/train_tacotron2.sh
 > train_tacotron2.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
 > `mkdir -p output`
 > `python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1`  
-
+>
 > 우선 multiproc 은 gpu개수에 따라서 사용하면 된다.  
 > gpu가 한개면 -m multiproc를 삭제하고 gpu가 두개 이상이면 놔두면된다.  
-
+>
 > epochs는 전체 데이터 셋에 대해 forward pass/backward pass 과정을 거친 것을 말함. 즉, 전체 데이터 셋에 대해 한 번 학습을 완료한 상태
 > 즉, epochs가 1501이면 전체데이터를 1501번 사용해서 학습을 거치는것이기때문에 gpu가 DGX A100가 아닌이상 많이 낮춰주자  
-
-> batch size는 한 번의 batch마다 주는 데이터 샘플의 size.
+>
+> batch size (bs)는 한 번의 batch마다 주는 데이터 샘플의 size.
 > 메모리의 한계와 속도 저하 때문에 대부분의 경우에는 한 번의 epoch에서 모든 데이터를 한꺼번에 집어넣을 수는 없다.  
 > 그래서 데이터를 나누어서 주게 되는데 이때 몇 번 나누어서 주는가를 iteration, 각 iteration마다 주는 데이터 사이즈를 batch size라고 한다.  
-
+> 가끔 CUDA out of memory 오류가 생길때도 있는데 이럴때는 batch size를 줄여본다음에 다시 돌려보자  
 > <img src="https://github.com/hssong1221/3CS/blob/main/img/batch.png" width="800px" height="400px" title="px(픽셀) 크기 설정" alt="batch"></img><br/>   
-
+>
 > 출처: https://www.slideshare.net/w0ong/ss-82372826
 
 WaveGlow 학습을 하기 위해서는, 다음의 코드를 입력하면 됩니다:
