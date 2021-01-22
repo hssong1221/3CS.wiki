@@ -48,7 +48,7 @@ bash scripts/train_tacotron2.sh
 
 > ## 5. 부연설명
 > train_tacotron2.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
-> `mkdir -p output`
+> `mkdir -p output`  
 > `python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1`  
 >
 > 우선 multiproc 은 gpu개수에 따라서 사용하면 된다.  
