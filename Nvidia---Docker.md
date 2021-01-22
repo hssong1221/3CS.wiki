@@ -4,15 +4,14 @@
 리눅스는 오픈소스이기 때문에 저작권이 없음  
 가상머신을 실행하는 호스트 머신에 가상화된 하드웨어와 OS를 구축함으로써, 호스트와는 다른 환경을 구축하고 개발과 테스트를 비롯한 다양한 목적으로 사용할 수 있다   
 
-도커가 왜 필요하나? 
--> 리눅스 os에서 타코트론을 실행시킬수 있기때문에 리눅스 환경을 만들어줘야한다.
+
   
 Nvidia-Docker 설치하는 방법 원본 -> https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker  
 
 본 필자는 우분투 환경 기준으로 작성하였다.  
 위 Nvidia 공식 홈페이지에서 Cent os 7/8 또는 RHEL 7 또는 SUSE 15 등 환경에서 설치하는 방법도 있다.  
 
-Nvidia-Docker는 docker container 내에서 NVIDIA GPU를 이용할 수 있도록 해주는 plug-in 또는 Wrapper이다.
+도커가 왜 필요하나? -> Nvidia-Docker는 docker container 내에서 NVIDIA GPU를 이용할 수 있도록 해주는 plug-in 또는 Wrapper이다.
 Nvidia-Docker를 사용하기위해서는 
 1. Nvidia GPU가 있어야한다.
 2. Nvidia Graphic Driver를 설치해야한다.
