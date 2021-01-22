@@ -40,7 +40,7 @@ Nvidia-Docker를 사용하기위해서는
 
 
 
-<img src="./3cs/img/docker ps.png" width="450px" height="300px" title="px(픽셀) 크기 설정" alt="docker ps"></img><br/>
+<img src="./3CS/img/docker ps.png" width="450px" height="300px" title="px(픽셀) 크기 설정" alt="docker ps"></img><br/>
 
 
 
