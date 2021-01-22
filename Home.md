@@ -5,7 +5,9 @@
 이종민 / SAVZAK  
 박준영 / Moris0712  
 ***
-nvidia github을 보고 TTS을 해보기 위해 노력한 것들 모음
+nvidia github을 보고 TTS을 해보기 위해 노력한 것들 모음  
+This is a collection of things that we tried to do TTS after watching Nvidia github.
+
 ***
-출처 :
+출처(Sources) :
 https://github.com/NVIDIA
