@@ -35,4 +35,12 @@ Nvidia-Docker를 사용하기위해서는
 `$ sudo apt-get update`  
 `$ sudo apt-get install -y nvidia-docker2`  
 
+설치를 완료하였으면 다음 명령어로 기본 CUDA 컨테이너를 실행하여 작업 설정을 테스트할 수 있다.  
+`$ sudo docker run --rm --gpus all nvidia/cuda:11.0-base nvidia-smi`  
+
+
+
+
+
+
 
