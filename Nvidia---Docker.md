@@ -17,14 +17,14 @@ Nvidia-Docker를 사용하기위해서는
 3. GPU가   
    NVIDIA Volta 혹은  
    NVIDIA Turing 혹은  
-   NVIDIA Ampere architecture 가 필요하다.
-
+   NVIDIA Ampere architecture 가 필요하다.  
+## Nvidia Driver 설치   
 ## Docker설치   
 `$ curl -fsSL <https://get.docker.com/> | sudo sh`
 
 ## Nvidia Docker 설치  
 
-사전설정
+사전설정  
 `$ distribution=$(. /etc/os-release;echo $ID$VERSION_ID) \ 
    && curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add - \  
    && curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list`  
