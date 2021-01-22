@@ -49,8 +49,10 @@ bash scripts/train_tacotron2.sh
 > ## 5. 부연설명
 > train_tacotron2.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
 > `mkdir -p output`  
-> `python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1`  
+> `python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1`   
 >
+> 그렇지만 설정을 하기위해 다음과 같은 명령어를 사용하려한다.  
+> `python train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 10 -bs 16 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log->file nvlog.json --load-mel-from-disk --training-files=filelists/ljs_mel_text_train_subset_2500_filelist.txt --validation->files=filelists/ljs_mel_text_val_filelist.txt --dataset-path ./ `  
 > 우선 multiproc 은 gpu개수에 따라서 사용하면 된다.  
 > gpu가 한개면 -m multiproc를 삭제하고 gpu가 두개 이상이면 놔두면된다.  
 >
@@ -63,7 +65,13 @@ bash scripts/train_tacotron2.sh
 > 가끔 CUDA out of memory 오류가 생길때도 있는데 이럴때는 batch size를 줄여본다음에 다시 돌려보자  
 > <img src="https://github.com/hssong1221/3CS/blob/main/img/batch.png" width="800px" height="400px" title="px(픽셀) 크기 설정" alt="batch"></img><br/>   
 >
-> 출처: https://www.slideshare.net/w0ong/ss-82372826
+> 출처: https://www.slideshare.net/w0ong/ss-82372826  
+>  
+> filelists 폴더에는  ljs_mel_text_train_subset_[숫자]_filelist.txt  [숫자] = 625, 1250, 2500, 전체가 있는데 데이터셋 개수이다.  
+> 따라서 ljs_mel_text_train_subset_2500_filelist.txt 파일을 사용하고 batch_size는 16을 사용하고 epochs를 10 를 사용했다면   
+> 2500개의 데이터셋을 한번에 학습할수가없으므로 16으로 나누어 한 epoch마다 약 156 회(iteration)를 학습하고 이것을 10번 돌린다.
+> 
+
 
 WaveGlow 학습을 하기 위해서는, 다음의 코드를 입력하면 됩니다:
 
