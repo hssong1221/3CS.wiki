@@ -55,7 +55,7 @@ bash scripts/train_tacotron2.sh
 > gpu가 한개면 -m multiproc를 삭제하고 gpu가 두개 이상이면 놔두면된다.  
 >
 > ### epochs - 는 전체 데이터 셋에 대해 forward pass/backward pass 과정을 거친 것을 말함. 즉, 전체 데이터 셋에 대해 한 번 학습을 완료한 상태
-> 즉, epochs가 1501이면 전체데이터를 1501번 사용해서 학습을 거치는것이기때문에 gpu가 DGX A100가 아닌이상 많이 낮춰주자  
+> epochs가 1501이면 전체데이터를 1501번 사용해서 학습을 거치는것이기때문에 gpu가 DGX A100가 아닌이상 많이 낮춰주자  
 >
 > ### batch size - (bs)는 한 번의 batch마다 주는 데이터 샘플의 size.
 > 메모리의 한계와 속도 저하 때문에 대부분의 경우에는 한 번의 epoch에서 모든 데이터를 한꺼번에 집어넣을 수는 없다.  
