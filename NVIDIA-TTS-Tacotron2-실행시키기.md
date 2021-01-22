@@ -53,9 +53,12 @@ bash scripts/train_tacotron2.sh
 >
 > 그렇지만 설정을 하기위해 다음과 같은 명령어를 사용하려한다.  
 > `python train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 10 -bs 16 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log->file nvlog.json --load-mel-from-disk --training-files=filelists/ljs_mel_text_train_subset_2500_filelist.txt --validation->files=filelists/ljs_mel_text_val_filelist.txt --dataset-path ./ `  
+> 
 > 우선 multiproc 은 gpu개수에 따라서 사용하면 된다.  
 > gpu가 한개면 -m multiproc를 삭제하고 gpu가 두개 이상이면 놔두면된다.  
-> filelists 폴더에는  ljs_mel_text_train_subset_[숫자]_filelist.txt  [숫자] = 625, 1250, 2500, 전체가 있는데 데이터셋 개수이다.  
+>
+> filelists 폴더에는  ljs_mel_text_train_subset_[숫자]_filelist.txt  [숫자] = 625, 1250, 2500, 전체가 있는데 데이터셋 개수이다.   
+> 
 > ### epochs - 는 전체 데이터 셋에 대해 forward pass/backward pass 과정을 거친 것을 말함. 즉, 전체 데이터 셋에 대해 한 번 학습을 완료한 상태
 > epochs가 1501이면 전체데이터를 1501번 사용해서 학습을 거치는것이기때문에 gpu가 DGX A100가 아닌이상 많이 낮춰주자  
 >
