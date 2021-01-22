@@ -21,7 +21,7 @@ Nvidia-Docker를 사용하기위해서는
    NVIDIA Ampere architecture 가 필요하다.  
 ## Nvidia Driver 설치   
 ## Docker설치   
-`$ curl -fsSL <https://get.docker.com/> | sudo sh`
+
 
 ## Nvidia Docker 설치  
 
