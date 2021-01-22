@@ -34,13 +34,13 @@ Nvidia-Docker를 사용하기위해서는
 `$ sudo apt-get update`  
 `$ sudo apt-get install -y nvidia-docker2`  
 
-설치를 완료하였으면 다음 명령어로 기본 CUDA 컨테이너를 실행하여 작업 설정을 테스트할 수 있다.  
+설치를 완료하였으면 다음 명령어로 설치가 잘 된것인지 확인할수있다.
 `$ nvidia-smi`  
 
 
 
 <img src="https://github.com/hssong1221/3CS/blob/main/img/docker_ps.png" width="800px" height="400px" title="px(픽셀) 크기 설정" alt="docker ps"></img><br/>   
-그러면 다음과 같이 콘솔창에 나오는것을 알수있다.
+
  
 
 
