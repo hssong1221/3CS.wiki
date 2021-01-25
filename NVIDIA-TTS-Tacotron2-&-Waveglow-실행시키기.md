@@ -77,7 +77,8 @@ bash scripts/train_tacotron2.sh
 > ### filelists 폴더에는  ljs_mel_text_train_subset_[숫자]_filelist.txt  [숫자] = 625, 1250, 2500, 전체가 있는데 데이터셋 개수이다.   
 > 
 > ### epochs - 는 전체 데이터 셋에 대해 forward pass/backward pass 과정을 거친 것을 말함. 즉, 전체 데이터 셋에 대해 한 번 학습을 완료한 상태
-> epochs가 1501이면 전체데이터를 1501번 사용해서 학습을 거치는것이기때문에 gpu가 DGX A100가 아닌이상 많이 낮춰주자  
+> epochs가 1501이면 전체데이터를 1501번 사용해서 학습을 거치는것이기때문에 gpu가 DGX A100가 아닌이상 많이 낮춰주자 
+> 2070으로 250번 돌리는데 15시간 정도 걸림   
 >
 > ### batch size - (bs)는 한 번의 batch마다 주는 데이터 샘플의 size.
 > 메모리의 한계와 속도 저하 때문에 대부분의 경우에는 한 번의 epoch에서 모든 데이터를 한꺼번에 집어넣을 수는 없다.  
@@ -89,7 +90,7 @@ bash scripts/train_tacotron2.sh
 >  
 > 
 > 따라서 ljs_mel_text_train_subset_2500_filelist.txt 파일을 사용하고 batch_size는 16을 사용하고 epochs를 10 를 사용했다면   
-> 2500개의 데이터셋을 한번에 학습할수가없으므로 16으로 나누어 한 epoch마다 약 156 회(iteration)를 학습하고 이것을 10번 돌린다.
+> 2500개의 데이터셋을 한번에 학습할수가없으므로 16으로 나누어 한 epoch마다 약 156 회(iteration)를 학습하고 이것을 10번 돌린다.  
 > RTX 2070기준으로 이 명령어가 약 1시간정도 걸렸다.  
 >  
 > (실제로 이렇게 돌리면 잡음만 나오니 값을 높게잡아서 몇일 돌려야한다)  
