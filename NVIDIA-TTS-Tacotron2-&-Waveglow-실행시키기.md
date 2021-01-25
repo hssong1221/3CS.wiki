@@ -103,7 +103,7 @@ WaveGlow 학습을 하기 위해서는, 다음의 코드를 입력하면 됩니�
 bash scripts/train_waveglow.sh
 ~~~
 
-6. validation/evaluation 을 합니다.  
+**6. validation/evaluation 을 합니다.**  
 손실 값이 결과 섹션의 표에 나열된 값과 비교 가능한지 확인합니다.
 양측의 모델에 대해, 손실 값을 `./output/nvlog.json` log file 에 저장되어집니다.  
 
@@ -132,7 +132,7 @@ bash scripts/train_waveglow.sh
 
 the Tacotron 2 and WaveGlow models을 학습시킨 이후에, 당신은 샘플과 비슷한 오디오 결과를 in the `./audio` folder 에서 찾을수 있습니다.
 
-7. inference(추론)을 시작합니다.   
+**7. inference(추론)을 시작합니다.**   
 the Tacotron 2 and WaveGlow models 을 학습시킨 이후에, `--tacotron2` and `--waveglow` arguments를 통해 통과된 각각의 checkpoint 를 사용해 inference를 실행할 수 있습니다.
 Tacotron2 and WaveGlow checkpoints 는 NGC 에서 다운받을 수 있습니다:
 
