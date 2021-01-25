@@ -16,7 +16,7 @@ git clone https://github.com/NVIDIA/DeepLearningExamples.git
 cd DeepLearningExamples/PyTorch/SpeechSynthesis/Tacotron2   
 ~~~  
 
-**2. 데이터셋을 다운로드 받고 전처리를 진행한다.**  
+**2. 데이터셋을 다운로드 받고 전처리(데이터 파일 압축해제)를 진행한다.**  
 `./scripts/prepare_dataset.sh` script 를 사용하여 데이터셋 에 대한 학습 , 전처리 , 그리고 검증을 자동적으로 실시한다.  
 다음 코드를 이용해 진행한다.
 ~~~
@@ -48,7 +48,7 @@ bash scripts/docker/interactive.sh
 > `interactive.sh` script 는 dataset 의 위치를 요구한다.  
   
 Tacotron2 를 학습시키기 위해 dataset 를 전처리 해야 한다면,  `./scripts/prepare_mels.sh` script 를 사용하시면 됩니다:  
-데이터 전처리  
+** 데이터 전처리 **  
 ~~~
 bash scripts/prepare_mels.sh
 ~~~
