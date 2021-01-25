@@ -37,13 +37,13 @@ curl https://get.docker.com | sh \
   && sudo systemctl start docker \
   && sudo systemctl enable docker
 ~~~  
-stable저장소 및 GPG 키를 설정합니다.  (NVIDIA Container Toolkit 설정)  
+stable저장소 및 GPG 키를 설정  (NVIDIA Container Toolkit 설정)  
 ~~~
 distribution=$(. /etc/os-release;echo $ID$VERSION_ID) \
    && curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add - \
    && curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
 ~~~
-
+nvidia-docker2패키지 목록을 업데이트 한 후 패키지 (및 종속성)를 설치  
 ~~~
 sudo apt-get update 
 sudo apt-get install -y nvidia-docker2
