@@ -109,7 +109,7 @@ bash scripts/train_waveglow.sh
 > ~~~ python
 > python -m multiproc train.py -m WaveGlow -o ./output/ -lr 1e-4 --epochs 1501 -bs 4 --segment-length  8000 --weight-decay 0 --grad-clip-  thresh 3.4028234663852886e+38 --cudnn-enabled --cudnn-benchmark --log-file nvlog.json
 > ~~~  
-> 마찬가지로 옵션이 더 추가된 명령어를 사용할것이다.
+> 마찬가지로 옵션이 더 추가된 명령어를 사용할것이다. (https://github.com/NVIDIA/DeepLearningExamples/tree/master/PyTorch/SpeechSynthesis/Tacotron2)#benchmarking 
 > ~~~ python
 >python train.py -m WaveGlow -o ./output/ -lr 1e-4 --epochs 250 -bs 4 --segment-length  8000 --weight-decay 0 --grad-clip-thresh 3.4028234663852886e+38 --cudnn-enabled --cudnn-benchmark --log-file nvlog.json --wn-channels 256 --training-files filelists/ljs_audio_text_train_subset_2500_filelist.txt --dataset-path ./
 > ~~~  
