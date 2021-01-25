@@ -19,12 +19,12 @@ Nvidia-Docker 설치하는 방법 원본 → https://docs.nvidia.com/datacenter/
 
 도커가 왜 필요하나? → Nvidia-Docker는 docker container 내에서 NVIDIA GPU를 이용할 수 있도록 해주는 plug-in 또는 Wrapper이다.
 Nvidia-Docker를 사용하기위해서는 
-1. Nvidia GPU가 있어야한다.
-2. Nvidia Graphic Driver를 설치해야한다.
+1. [Nvidia Docker](https://github.com/NVIDIA/nvidia-docker)가 있어야한다.
+2. [Nvidia Graphic Driver](https://ngc.nvidia.com/catalog/containers/nvidia:pytorch)를 설치해야한다.
 3. GPU가   
-   NVIDIA Volta 혹은  
-   NVIDIA Turing 혹은  
-   NVIDIA Ampere architecture 가 필요하다.  
+   [NVIDIA Volta](https://www.nvidia.com/en-us/data-center/volta-gpu-architecture/) 혹은  
+   [NVIDIA Turing](https://www.nvidia.com/en-us/geforce/turing/) 혹은  
+   [NVIDIA Ampere architecture](https://www.nvidia.com/en-us/data-center/nvidia-ampere-gpu-architecture/) 가 필요하다.  
 ## Nvidia Driver 설치   
 ## Docker설치   
 
