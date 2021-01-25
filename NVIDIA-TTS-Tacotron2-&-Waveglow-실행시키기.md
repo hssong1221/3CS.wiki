@@ -23,7 +23,7 @@ cd DeepLearningExamples/PyTorch/SpeechSynthesis/Tacotron2
 bash scripts/prepare_dataset.sh
 ~~~
 데이터는 `./LJSpeech-1.1` 폴더에 다운받아져있다.  
-`./LJSpeech-1.1` 디렉토리는  NGC container 내에서 `/<workspace>/tacotron2/LJSpeech-1.1` 에 위치해있다.  
+`./LJSpeech-1.1` 디렉토리는  NGC container 내에서 `~/Tacotron2/LJSpeech-1.1` 에 위치해있다.  
   
 **3. Tacotron 2 and WaveGlow PyTorch NGC container를 Build 한다.**
 
@@ -31,15 +31,16 @@ bash scripts/prepare_dataset.sh
 bash scripts/docker/build.sh
 ~~~
 
-4. training/inference 를 작동시키기 위해 NGC container 내에 있는 interactive session을 시작한다.  
+**4. training/inference 를 작동시키기 위해 NGC container 내에 있는 interactive session을 시작한다.**  
 container image를 build 한 이후, 다음 명령어를 통해 interactive CLI session 을 실행시킨다.
 
 ~~~
 bash scripts/docker/interactive.sh
 ~~~
-
+권한 때문에 안되면 sudo 명령어를 앞에 붙여주세요.  
 `interactive.sh` script 는 dataset 의 위치를 요구한다.  
- Tacotron2 를 학습시키기 위해 dataset 를 전처리 해야 한다면,  `./scripts/prepare_mels.sh` script 를 사용하시면 됩니다:
+ Tacotron2 를 학습시키기 위해 dataset 를 전처리 해야 한다면,  `./scripts/prepare_mels.sh` script 를 사용하시면 됩니다:  
+
 
 ~~~
 bash scripts/prepare_mels.sh
@@ -47,31 +48,30 @@ bash scripts/prepare_mels.sh
 
 전처리된 멜스펙토그램은 `./LJSpeech-1.1/mels` directory에 저장되어진다.
 
-5. 학습을 시작합니다. 
+**5. 학습을 시작합니다.**  
 Tacotron 2 학습을 하기 위해서는, 다음의 코드를 입력하면 됩니다:
 
 ~~~
 bash scripts/train_tacotron2.sh
 ~~~  
 
-> ## 5. 부연설명
+> ## 5. 부연설명  
 > train_tacotron2.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
-> `mkdir -p output`  
-> 
->~~~ python
->python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn->enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1
->~~~   
-> 그렇지만 다른 옵션을 추가하기위해 다음과 같이 수정하려한다.   
-> `mkdir -p output`  
-> 
->~~~ python
->python train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 10 -bs 16 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log->file nvlog.json --load-mel-from-disk --training-files=filelists/ljs_mel_text_train_subset_2500_filelist.txt --validation->files=filelists/ljs_mel_text_val_filelist.txt --dataset-path ./
+>   
+> ~~~ 
+> mkdir -p output
+> python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn->enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1
+> ~~~   
+> 그렇지만 엔비디아에서 사용한 A100그래픽 카드는 2억원짜리고 우리는 60만원짜리 2070이다. 따라서 저 옵션을 그냥 쓸 수가 없다.
+>   
+> ~~~
+> mkdir -p output
+>python train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs <학습횟수> -bs 16 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log->file nvlog.json --load-mel-from-disk --training-files=filelists/ljs_mel_text_train_subset_2500_filelist.txt --validation->files=filelists/ljs_mel_text_val_filelist.txt --dataset-path <데이터셋의 경로>
 >~~~
-> 
-> 혹은 그냥 돌려도 된다
 >
 > 우선 multiproc 은 gpu개수에 따라서 사용하면 된다.  
 > gpu가 한개면 -m multiproc를 삭제하고 gpu가 두개 이상이면 놔두면된다.  
+> 2070은 VRAM이 8GB이라 배치 사이즈가 16이 가장 적당하고 구글링하다가 발견함
 >
 > ### dataset-path는 dataset이 있는 경로  ( ./ : 현재디렉토리 )  
 > ### filelists 폴더에는  ljs_mel_text_train_subset_[숫자]_filelist.txt  [숫자] = 625, 1250, 2500, 전체가 있는데 데이터셋 개수이다.   
