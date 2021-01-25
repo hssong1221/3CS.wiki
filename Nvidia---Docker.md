@@ -30,7 +30,6 @@ Nvidia-Docker를 사용하기위해서는
 사전설정    
 Nvidia-container-runtime 이라는 패키지를 설치하는 것으로 도커 컨테이너에서 nvidia-gpu 자원을 사용할 수있다.  
 
-도커 설정  
 ~~~
 curl https://get.docker.com | sh \
   && sudo systemctl start docker \
