@@ -4,7 +4,7 @@ Sources : https://github.com/NVIDIA/DeepLearningExamples/tree/master/PyTorch/Spe
 
 준비:
 1. 우분투OS 환경이 준비되어있어야한다. 
-2. docker에 nvidia-docker 가 설치되어야한다.
+2. docker가 설치되어있어야하고 docker에 nvidia-docker가 설치되어야한다.
 3. Pytorch가 설치되어있어야한다.
 
 
