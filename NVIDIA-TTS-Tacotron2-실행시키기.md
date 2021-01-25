@@ -1,6 +1,6 @@
 Sources : https://github.com/NVIDIA/DeepLearningExamples/tree/master/PyTorch/SpeechSynthesis/Tacotron2
 
-※본 게시물은 우분투OS 기반으로 nvidia-docker로 tacotron2를 실행시키는 방법이다.
+※ 본 게시물은 우분투OS 기반으로 nvidia-docker로 tacotron2를 실행시키는 방법이다.
 
 준비:
 1. 우분투OS 환경이 준비되어있어야한다. 
@@ -10,22 +10,22 @@ Sources : https://github.com/NVIDIA/DeepLearningExamples/tree/master/PyTorch/Spe
 
 ## How to Start Tacotron2
 
-1. repository 를 clone 한다.
+**1. repository 를 clone 한다.**
 ~~~  
 git clone https://github.com/NVIDIA/DeepLearningExamples.git  
 cd DeepLearningExamples/PyTorch/SpeechSynthesis/Tacotron2   
 ~~~  
 
-2. 데이터셋을 다운로드 받고 전처리를 진행한다.  
+**2. 데이터셋을 다운로드 받고 전처리를 진행한다.**  
 `./scripts/prepare_dataset.sh` script 를 사용하여 데이터셋 에 대한 학습 , 전처리 , 그리고 검증을 자동적으로 실시한다.  
 다음 코드를 이용해 진행한다.
 ~~~
 bash scripts/prepare_dataset.sh
 ~~~
 데이터는 `./LJSpeech-1.1` 폴더에 다운받아져있다.  
-`./LJSpeech-1.1` 디렉토리는  NGC container 내에서 `/workspace/tacotron2/LJSpeech-1.1` 에 위치해있다.  
+`./LJSpeech-1.1` 디렉토리는  NGC container 내에서 `/<workspace>/tacotron2/LJSpeech-1.1` 에 위치해있다.  
   
-3. Tacotron 2 and WaveGlow PyTorch NGC container를 Build 한다.
+**3. Tacotron 2 and WaveGlow PyTorch NGC container를 Build 한다.**
 
 ~~~
 bash scripts/docker/build.sh
