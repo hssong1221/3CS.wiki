@@ -39,7 +39,8 @@ bash scripts/docker/interactive.sh
 ~~~  
 > ## 4. 부연설명  
 > 도커 실행 코드이다.  
-> sudo docker exec -ti <컨테이너이름> bash  
+> `sudo docker exec -ti <컨테이너이름> bash`  
+> 로 실행해도된다.
 > 
 > 권한 때문에 안되면 sudo 명령어를 앞에 붙여주면된다.
 > `interactive.sh` script 는 dataset 의 위치를 요구한다.  
