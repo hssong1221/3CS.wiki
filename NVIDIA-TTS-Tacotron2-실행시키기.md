@@ -11,7 +11,7 @@ Sources : https://github.com/NVIDIA/DeepLearningExamples/tree/master/PyTorch/Spe
 ## How to Start Tacotron2
 
 1. repository 를 clone 한다.
-~~~  
+~~~ 
 git clone https://github.com/NVIDIA/DeepLearningExamples.git  
 cd DeepLearningExamples/PyTorch/SpeechSynthesis/Tacotron2   
 ~~~  
@@ -58,13 +58,13 @@ bash scripts/train_tacotron2.sh
 > train_tacotron2.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
 > `mkdir -p output`  
 > 
-~~~
+~~~ python
 python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1
 ~~~   
 > 그렇지만 설정을 하기위해 다음과 같은 수정하려한다.   
 > `mkdir -p output`  
 > 
-~~~
+~~~ python
 python train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 10 -bs 16 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --load-mel-from-disk --training-files=filelists/ljs_mel_text_train_subset_2500_filelist.txt --validation-files=filelists/ljs_mel_text_val_filelist.txt --dataset-path ./
 ~~~
 > 
@@ -116,7 +116,7 @@ https://ngc.nvidia.com/catalog/models/nvidia:waveglow256pyt_fp16/files?version=2
 
 inference를 시작하기 위해서는 다음과 같이 입력하면 됩니다:
 
-~~~
+~~~ python
 python inference.py --tacotron2 <Tacotron2_checkpoint> --waveglow <WaveGlow_checkpoint> --wn-channels 256 -o output/ -i phrases/phrase.txt --fp16
 ~~~
 
@@ -126,11 +126,11 @@ mixed precision 에서 inference를 하기 위해서는, '--fp16' flag 를 사�
 
 --cpu flag 를 추가함으로써 TorchScript 를 사용하여 CPU를 통한 inference를 실행할 수 있다.:
 
-~~~
+~~~ python
 export CUDA_VISIBLE_DEVICES=
 ~~~
 
-~~~
+~~~ python
 python inference.py --tacotron2 <Tacotron2_checkpoint> --waveglow <WaveGlow_checkpoint> --wn-channels 256 --cpu -o output/ -i phrases/phrase.txt
 ~~~
 
