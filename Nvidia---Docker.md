@@ -14,7 +14,7 @@ Nvidia-Docker2 를 사용했다.
 
 Nvidia-Docker는 docker container 내에서 NVIDIA GPU를 이용할 수 있도록 해주는 plug-in 또는 Wrapper이다.  
 
-Nvidia-Docker를 사용하기위해서는
+**Nvidia-Docker를 사용하기위해서는**
 1. Docker가 미리 설치됐어야한다.
 2. 자신의 그래픽카드에 맞는 [Nvidia Graphic Driver](https://www.nvidia.co.kr/Download/index.aspx?lang=kr)를 설치해야한다.
 3. GPU가   
@@ -27,7 +27,7 @@ Nvidia-Docker를 사용하기위해서는
 알아서 ㄱ   
 ## Nvidia Docker 설치  
 
-사전설정    
+**사전설정**    
 Nvidia-container-runtime 이라는 패키지를 설치하는 것으로 도커 컨테이너에서 nvidia-gpu 자원을 사용할 수있다.  
 
 ~~~
