@@ -82,11 +82,11 @@ bash scripts/train_tacotron2.sh
 > 2070은 VRAM이 8GB이라 배치 사이즈가 16이 가장 적당하고 구글링하다가 발견함
 >
 > ### dataset-path는 dataset이 있는 경로  ( ./ : 현재디렉토리 )  
-> ### filelists 폴더에는  ljs_mel_text_train_subset_[숫자]_filelist.txt  [숫자] = 625, 1250, 2500, 전체가 있는데 데이터셋 개수이다.   
+> ### /filelists 폴더에는  ljs_mel_text_train_subset_[625,1250,2500]_filelist.txt 또는 ljs_mel_text_train_filelist.txt 전체(13100)가 있는데 데이터셋 개수이다.   
 > 
 > ### epochs - 는 전체 데이터 셋에 대해 forward pass/backward pass 과정을 거친 것을 말함. 즉, 전체 데이터 셋에 대해 한 번 학습을 완료한 상태
 > epochs가 1501이면 전체데이터를 1501번 사용해서 학습을 거치는것이기때문에 gpu가 DGX A100가 아닌이상 많이 낮춰주자 
-> 2070으로 250번 돌리는데 15시간 정도 걸림   
+> 2070으로 데이터셋 2500개를 250번 돌리는데 15시간 정도 걸림   
 >
 > ### batch size - (bs)는 한 번의 batch마다 주는 데이터 샘플의 size.
 > 메모리의 한계와 속도 저하 때문에 대부분의 경우에는 한 번의 epoch에서 모든 데이터를 한꺼번에 집어넣을 수는 없다.  
