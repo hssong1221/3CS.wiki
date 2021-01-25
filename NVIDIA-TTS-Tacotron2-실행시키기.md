@@ -119,7 +119,8 @@ bash scripts/train_waveglow.sh
 >  
 >  이 명령어 또한 CUDA out of memory error가 발생할수있다.  
 >  batch_size를 수정해도 오류가 생길수있으니, 채널값을 바꿔주려한다.
->   
+>  ### wn-channels은 기울기 소실(vanishing gradients) 이나 차원의 저주 (cures of dimensionality) 같은 문제때문에 미분을 많이해서 정확도가 떨어진대나뭐래나 여튼 정확성을 위해 사용하는것이 채널개수이다.  
+>  우리는 채널수 512에서 256으로 낮춰줬더니 돌아갔다.
 
 
 
