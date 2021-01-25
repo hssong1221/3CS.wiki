@@ -12,12 +12,12 @@
 
 
   
-Nvidia-Docker 설치하는 방법 원본 -> https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker  
+Nvidia-Docker 설치하는 방법 원본 → https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker  
 
 본 필자는 우분투 환경 기준으로 작성하였다.  
 위 Nvidia 공식 홈페이지에서 Cent os 7/8 또는 RHEL 7 또는 SUSE 15 등 환경에서 설치하는 방법도 있다.  
 
-도커가 왜 필요하나? -> Nvidia-Docker는 docker container 내에서 NVIDIA GPU를 이용할 수 있도록 해주는 plug-in 또는 Wrapper이다.
+도커가 왜 필요하나? → Nvidia-Docker는 docker container 내에서 NVIDIA GPU를 이용할 수 있도록 해주는 plug-in 또는 Wrapper이다.
 Nvidia-Docker를 사용하기위해서는 
 1. Nvidia GPU가 있어야한다.
 2. Nvidia Graphic Driver를 설치해야한다.
