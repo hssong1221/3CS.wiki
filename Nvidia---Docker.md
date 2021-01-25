@@ -42,7 +42,7 @@ Nvidia-container-runtime 이라는 패키지를 설치하는 것으로 도커 �
 `$ sudo apt-get update`  
 `$ sudo apt-get install -y nvidia-docker2`  
 
-설치를 완료하였으면 다음 명령어로 설치가 잘 된것인지 확인할수있다.
+설치를 완료하였으면 다음 명령어로 설치가 잘 된것인지 확인할수있다.  
 `$ nvidia-smi`  
 
 
