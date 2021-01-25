@@ -36,8 +36,12 @@ container image를 build 한 이후, 다음 명령어를 통해 interactive CLI 
 
 ~~~
 bash scripts/docker/interactive.sh
-~~~
-권한 때문에 안되면 sudo 명령어를 앞에 붙여주세요.  
+~~~  
+> ##4. 부연설명  
+> 도커 실행 코드이다.  
+> sudo docker exec -ti <컨테이너이름> bash  
+> 
+> 권한 때문에 안되면 sudo 명령어를 앞에 붙여주면된다.
 `interactive.sh` script 는 dataset 의 위치를 요구한다.  
  Tacotron2 를 학습시키기 위해 dataset 를 전처리 해야 한다면,  `./scripts/prepare_mels.sh` script 를 사용하시면 됩니다:  
 
