@@ -1,4 +1,10 @@
 # 도커(docker) 란?
+
+<img src="https://github.com/hssong1221/3CS/blob/main/img/docker_logo.png" width="600px" height="400px" title="px(픽셀) 크기 설정" alt="docker ps"></img><br/>    
+
+
+
+
   
 리눅스의 응용 프로그램들을 소프트웨어 컨테이너 안에 배치시키는 일을 자동화하는 오픈 소스 프로젝트   
 리눅스는 오픈소스이기 때문에 저작권이 없음  
