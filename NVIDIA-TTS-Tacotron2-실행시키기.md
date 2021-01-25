@@ -54,7 +54,7 @@ Tacotron 2 학습을 하기 위해서는, 다음의 코드를 입력하면 됩�
 bash scripts/train_tacotron2.sh
 ~~~  
 
-> ## 5. 부연설명
+> ## 5. train_tacotron2 부연설명
 > train_tacotron2.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
 > `mkdir -p output`  
 > 
@@ -90,7 +90,10 @@ bash scripts/train_tacotron2.sh
 > 
 > 따라서 ljs_mel_text_train_subset_2500_filelist.txt 파일을 사용하고 batch_size는 16을 사용하고 epochs를 10 를 사용했다면   
 > 2500개의 데이터셋을 한번에 학습할수가없으므로 16으로 나누어 한 epoch마다 약 156 회(iteration)를 학습하고 이것을 10번 돌린다.
-> RTX 2070기준으로 이 명령어가 약 1시간정도 걸렸다.
+> RTX 2070기준으로 이 명령어가 약 1시간정도 걸렸다.  
+>  
+> (실제로 이렇게 돌리면 잡음만 나오니 값을 높게잡아서 몇일 돌려야한다)  
+>  
 
 
 WaveGlow 학습을 하기 위해서는, 다음의 코드를 입력하면 됩니다:
@@ -103,7 +106,7 @@ bash scripts/train_waveglow.sh
 손실 값이 결과 섹션의 표에 나열된 값과 비교 가능한지 확인합니다.
 양측의 모델에 대해, 손실 값을 `./output/nvlog.json` log file 에 저장되어집니다.  
 
-> ## 6. 부연설명  
+> ## 6. train_waveglow 부연설명  
 > train_waveglow.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
 > `mkdir -p output`
 > ~~~ python
