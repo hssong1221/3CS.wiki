@@ -11,7 +11,7 @@ Sources : https://github.com/NVIDIA/DeepLearningExamples/tree/master/PyTorch/Spe
 ## How to Start Tacotron2
 
 1. repository 를 clone 한다.
-~~~ 
+~~~  
 git clone https://github.com/NVIDIA/DeepLearningExamples.git  
 cd DeepLearningExamples/PyTorch/SpeechSynthesis/Tacotron2   
 ~~~  
@@ -58,24 +58,23 @@ bash scripts/train_tacotron2.sh
 > train_tacotron2.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
 > `mkdir -p output`  
 > 
-~~~ python
-python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1
-~~~   
-> 그렇지만 설정을 하기위해 다음과 같은 수정하려한다.   
+>~~~
+>python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn->enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1
+>~~~   
+> 그렇지만 다른 옵션을 추가하기위해 다음과 같이 수정하려한다.   
 > `mkdir -p output`  
 > 
-~~~ python
-python train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 10 -bs 16 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --load-mel-from-disk --training-files=filelists/ljs_mel_text_train_subset_2500_filelist.txt --validation-files=filelists/ljs_mel_text_val_filelist.txt --dataset-path ./
-~~~
+>~~~
+>python train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 10 -bs 16 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log->file nvlog.json --load-mel-from-disk --training-files=filelists/ljs_mel_text_train_subset_2500_filelist.txt --validation->files=filelists/ljs_mel_text_val_filelist.txt --dataset-path ./
+>~~~
 > 
 > 혹은 그냥 돌려도 된다
-
-
-
+>
 > 우선 multiproc 은 gpu개수에 따라서 사용하면 된다.  
 > gpu가 한개면 -m multiproc를 삭제하고 gpu가 두개 이상이면 놔두면된다.  
 >
-> filelists 폴더에는  ljs_mel_text_train_subset_[숫자]_filelist.txt  [숫자] = 625, 1250, 2500, 전체가 있는데 데이터셋 개수이다.   
+> ### dataset-path는 dataset이 있는 경로  ( ./ : 현재디렉토리 )  
+> ### filelists 폴더에는  ljs_mel_text_train_subset_[숫자]_filelist.txt  [숫자] = 625, 1250, 2500, 전체가 있는데 데이터셋 개수이다.   
 > 
 > ### epochs - 는 전체 데이터 셋에 대해 forward pass/backward pass 과정을 거친 것을 말함. 즉, 전체 데이터 셋에 대해 한 번 학습을 완료한 상태
 > epochs가 1501이면 전체데이터를 1501번 사용해서 학습을 거치는것이기때문에 gpu가 DGX A100가 아닌이상 많이 낮춰주자  
@@ -102,7 +101,19 @@ bash scripts/train_waveglow.sh
 
 6. validation/evaluation 을 합니다.  
 손실 값이 결과 섹션의 표에 나열된 값과 비교 가능한지 확인합니다.
-양측의 모델에 대해, 손실 값을 `./output/nvlog.json` log file 에 저장되어집니다.
+양측의 모델에 대해, 손실 값을 `./output/nvlog.json` log file 에 저장되어집니다.  
+
+> ## 6. 부연설명  
+> train_waveglow.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
+> `mkdir -p output`
+> ~~~  
+> python -m multiproc train.py -m WaveGlow -o ./output/ -lr 1e-4 --epochs 1501 -bs 4 --segment-length  8000 --weight-decay 0 --grad-clip-  thresh 3.4028234663852886e+38 --cudnn-enabled --cudnn-benchmark --log-file nvlog.json
+> ~~~  
+> 마찬가지로 옵션이 더 추가된 명령어를 사용할것이다.
+> ~~~  
+>python train.py -m WaveGlow -o ./output/ -lr 1e-4 --epochs 250 -bs 4 --segment-length  8000 --weight-decay 0 --grad-clip-thresh 3.4028234663852886e+38 --cudnn-enabled --cudnn-benchmark --log-file nvlog.json --wn-channels 256 --training-files filelists/ljs_audio_text_train_subset_2500_filelist.txt --dataset-path ./
+> ~~~  
+
 
 the Tacotron 2 and WaveGlow models을 학습시킨 이후에, 당신은 샘플과 비슷한 오디오 결과를 in the `./audio` folder 에서 찾을수 있습니다.
 
@@ -116,7 +127,7 @@ https://ngc.nvidia.com/catalog/models/nvidia:waveglow256pyt_fp16/files?version=2
 
 inference를 시작하기 위해서는 다음과 같이 입력하면 됩니다:
 
-~~~ python
+~~~
 python inference.py --tacotron2 <Tacotron2_checkpoint> --waveglow <WaveGlow_checkpoint> --wn-channels 256 -o output/ -i phrases/phrase.txt --fp16
 ~~~
 
@@ -126,11 +137,11 @@ mixed precision 에서 inference를 하기 위해서는, '--fp16' flag 를 사�
 
 --cpu flag 를 추가함으로써 TorchScript 를 사용하여 CPU를 통한 inference를 실행할 수 있다.:
 
-~~~ python
+~~~
 export CUDA_VISIBLE_DEVICES=
 ~~~
 
-~~~ python
+~~~
 python inference.py --tacotron2 <Tacotron2_checkpoint> --waveglow <WaveGlow_checkpoint> --wn-channels 256 --cpu -o output/ -i phrases/phrase.txt
 ~~~
 
