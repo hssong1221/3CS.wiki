@@ -1,6 +1,6 @@
 Sources : https://github.com/NVIDIA/DeepLearningExamples/tree/master/PyTorch/SpeechSynthesis/Tacotron2
 
-※본 게시물은 우분투OS 기반으로 nvidia-docker로 실행시키는 방법이다.
+※본 게시물은 우분투OS 기반으로 nvidia-docker로 tacotron2를 실행시키는 방법이다.
 
 준비:
 1. 우분투OS 환경이 준비되어있어야한다. 
@@ -54,7 +54,7 @@ Tacotron 2 학습을 하기 위해서는, 다음의 코드를 입력하면 됩�
 bash scripts/train_tacotron2.sh
 ~~~  
 
-> ## 5. train_tacotron2 부연설명
+> ## 5. 부연설명
 > train_tacotron2.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
 > `mkdir -p output`  
 > 
@@ -106,7 +106,7 @@ bash scripts/train_waveglow.sh
 손실 값이 결과 섹션의 표에 나열된 값과 비교 가능한지 확인합니다.
 양측의 모델에 대해, 손실 값을 `./output/nvlog.json` log file 에 저장되어집니다.  
 
-> ## 6. train_waveglow 부연설명  
+> ## 6. 부연설명  
 > train_waveglow.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
 > `mkdir -p output`
 > ~~~ python
@@ -115,7 +115,12 @@ bash scripts/train_waveglow.sh
 > 마찬가지로 옵션이 더 추가된 명령어를 사용할것이다. 
 > ~~~ python
 >python train.py -m WaveGlow -o ./output/ -lr 1e-4 --epochs 250 -bs 4 --segment-length  8000 --weight-decay 0 --grad-clip-thresh 3.4028234663852886e+38 --cudnn-enabled --cudnn-benchmark --log-file nvlog.json --wn-channels 256 --training-files filelists/ljs_audio_text_train_subset_2500_filelist.txt --dataset-path ./
-> ~~~  
+> ~~~   
+>  
+>  이 명령어 또한 CUDA out of memory error가 발생할수있다.  
+>  batch_size를 수정해도 오류가 생길수있으니, 채널값을 바꿔주려한다.
+>   
+
 
 
 the Tacotron 2 and WaveGlow models을 학습시킨 이후에, 당신은 샘플과 비슷한 오디오 결과를 in the `./audio` folder 에서 찾을수 있습니다.
