@@ -1,6 +1,6 @@
 # 도커(docker) 란?
 
-<img src="https://github.com/hssong1221/3CS/blob/main/img/docker_logo.png" width="600px" height="300px" title="px(픽셀) 크기 설정" alt="docker ps"></img><br/>    
+<img src="https://github.com/hssong1221/3CS/blob/main/img/docker_logo.png" width="200px" height="100px" title="px(픽셀) 크기 설정" alt="docker ps"></img><br/>    
 
 
 
