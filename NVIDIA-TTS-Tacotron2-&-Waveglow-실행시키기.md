@@ -1,6 +1,6 @@
 Sources : https://github.com/NVIDIA/DeepLearningExamples/tree/master/PyTorch/SpeechSynthesis/Tacotron2
 
-※ 본 게시물은 우분투OS 기반으로 nvidia-docker로 tacotron2를 실행시키는 방법이다.
+※ 본 게시물은 우분투OS 기반으로 nvidia-docker로 tacotron2를 실행시키는 방법이고 원문 nvidia 홈페이지를 번역한것에 부연설명을 붙임.
 
 준비:
 1. 우분투OS 환경이 준비되어있어야한다. 
