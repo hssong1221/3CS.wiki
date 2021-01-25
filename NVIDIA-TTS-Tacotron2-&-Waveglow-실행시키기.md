@@ -48,7 +48,7 @@ bash scripts/docker/interactive.sh
 > `interactive.sh` script 는 dataset 의 위치를 요구한다.  
   
 Tacotron2 를 학습시키기 위해 dataset 를 전처리 해야 한다면,  `./scripts/prepare_mels.sh` script 를 사용하시면 됩니다:  
-** 데이터 전처리 **  
+**데이터 전처리**  
 ~~~
 bash scripts/prepare_mels.sh
 ~~~
