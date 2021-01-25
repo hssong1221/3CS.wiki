@@ -13,7 +13,7 @@ scp <서버id>@<서버IP 주소>:<가져오는 파일 경로> <로컬에 저장�
 ex) scp lgm@192.168.0.0:/home/lgm/Desktop:regix.txt ./Desktop/math
 
 **파일 로컬에서 서버로 보내기**  
-scp <파일명> <서버id>@<서버ip>:<받는 위치>
+scp <파일명> <서버id>@<서버ip>:<받는 위치>  
 ex) scp regix.txt lgm@192.168.0.0:/home/lgm/Desktop
 
 
