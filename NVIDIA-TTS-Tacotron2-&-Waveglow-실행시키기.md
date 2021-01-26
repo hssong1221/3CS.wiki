@@ -7,8 +7,10 @@ Sources : https://github.com/NVIDIA/DeepLearningExamples/tree/master/PyTorch/Spe
 2. docker가 설치되어있어야하고 docker에 [nvidia-docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker)가 설치되어야한다. → [nvidia 도커설치](https://github.com/hssong1221/3CS/wiki/Nvidia---Docker)
 3. [Pytorch](https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/running.html#running)가 설치되어있어야한다.
 
+<br/>
+<br/>   
 
-## How to Start Tacotron2
+## How to Start Tacotron2  
 
 **1. repository 를 clone 한다.**
 ~~~  
@@ -46,7 +48,8 @@ bash scripts/docker/interactive.sh
 > 
 > 권한 때문에 안되면 sudo 명령어를 앞에 붙여주면된다.
 > `interactive.sh` script 는 dataset 의 위치를 요구한다.  
-  
+
+<br/> 
 Tacotron2 를 학습시키기 위해 dataset 를 전처리 해야 한다면,  `./scripts/prepare_mels.sh` script 를 사용하시면 됩니다:   
  
 **데이터 전처리**    
@@ -103,7 +106,8 @@ bash scripts/train_tacotron2.sh
 >  
 > (실제로 이렇게 돌리면 잡음만 나오니 값을 높게잡아서 몇일 돌려야한다)  
 >  
-
+<br/>
+<br/> 
 
 WaveGlow 학습을 하기 위해서는, 다음의 코드를 입력하면 됩니다:
 
@@ -117,7 +121,7 @@ bash scripts/train_waveglow.sh
 
 > ## 6. 부연설명  
 > train_waveglow.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
-
+>
 > ~~~ python
 > mkdir -p output  
 > python -m multiproc train.py -m WaveGlow -o ./output/ -lr 1e-4 --epochs 1501 -bs 4 --segment-length  8000 --weight-decay 0 --grad-clip-  thresh 3.4028234663852886e+38 --cudnn-enabled --cudnn-benchmark --log-file nvlog.json
@@ -138,6 +142,7 @@ bash scripts/train_waveglow.sh
 >     
 >  우리는 채널수 512에서 256으로 낮춰줬더니 돌아갔다.
 
+<br/>
 
 
 the Tacotron 2 and WaveGlow models을 학습시킨 이후에, 당신은 샘플과 비슷한 오디오 결과를 in the `./audio` folder 에서 찾을수 있습니다.
@@ -173,9 +178,10 @@ python inference.py --tacotron2 <Tacotron2_checkpoint> --waveglow <WaveGlow_chec
 
 
 
+<br/>
+<br/> 
 
-
-## 총 정리하자면 우리가 Tacotron2를 학습한 결과  
+## 총 정리 우리가 Tacotron2를 학습한 결과  
 ~~~
 train_tacotron 데이터셋 2500개, batch_size 16 epochs 250              을 실행하는데 약 15시간 정도가 소요되었고  
 train_waveglow 데이터셋 2500개, batch_size 4  epochs 250 channels 256 을 실행하는데 약 30시간 정도가 소요되었다. 
