@@ -182,5 +182,5 @@ train_waveglow 데이터셋 2500개, batch_size 4  epochs 250 channels 256 을 �
 ~~~   
 > 왼쪽 그래프가 우리가 45시간동안 학습한 그래프 모양이고 오른쪽그래프가 완전히 학습했을때(데이터셋 13100개 tacotron2 1501번, waveglow 1001번 돌린 그래프) 
 >
-> <img src="https://github.com/hssong1221/3CS/blob/main/img/result.png" width="480px" height="320px" title="결과" alt="batch"></img><img src="https://github.com/hssong1221/3CS/blob/main/img/well.png" width="480px" height="320px" title="결과" alt="batch"></img>
+> <img src="https://github.com/hssong1221/3CS/blob/main/img/result.png" width="400px" height="300px" title="결과" alt="batch"></img><img src="https://github.com/hssong1221/3CS/blob/main/img/well.png" width="400px" height="300px" title="결과" alt="batch"></img>
 >
