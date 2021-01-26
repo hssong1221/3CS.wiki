@@ -173,10 +173,15 @@ export CUDA_VISIBLE_DEVICES=
 
 ~~~ python
 python inference.py --tacotron2 <Tacotron2_checkpoint> --waveglow <WaveGlow_checkpoint> --wn-channels 256 --cpu -o output/ -i phrases/phrase.txt
-~~~
-
-
-
+~~~  
+> ## 7. 부연설명  
+>
+> tacotron2와 wavegolw가 학습이 완료되었다면 다음 명령어를 통해서 TTS를 실행할수있다.
+> ~~~
+python inference.py —tacotron2 ./output/checkpoint_Tacotron2_last.pt —waveglow ./output/checkpoint_WaveGlow_last.pt —wn-channels 256 -o output/ —include-warmup -i phrases/phrase.txt
+~~~  
+> 두개의 모델을 학습하였을때 결과를 output폴더를 만들어서 저장했으므로 output폴더에는 pt 파일들이 들어가있을것이다.  
+> 이 pt파일들을 이용해 inference.py를 실행시키면 png파일의 그래프와 phrase.txt 파일안의 내용이 TTS로 변환되어서 wav파일로 나올것이다.
 
 <br/>
 <br/> 
