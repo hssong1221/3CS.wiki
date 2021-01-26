@@ -71,13 +71,13 @@ bash scripts/train_tacotron2.sh
 >   
 > ~~~ python
 > mkdir -p output
-> python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn->enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1
+> python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1
 > ~~~   
 > 그렇지만 엔비디아에서 사용한 A100그래픽 카드는 2억원짜리고 우리는 60만원짜리 2070이다. 따라서 저 옵션을 그냥 쓸 수가 없다.
 >   
 > ~~~ python
 > mkdir -p output
->python train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs <학습횟수> -bs 16 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log->file nvlog.json --load-mel-from-disk --training-files=filelists/ljs_mel_text_train_subset_2500_filelist.txt --validation->files=filelists/ljs_mel_text_val_filelist.txt --dataset-path <데이터셋의 경로>
+>python train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs <학습횟수> -bs 16 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --load-mel-from-disk --training-files=filelists/ljs_mel_text_train_subset_2500_filelist.txt --validation-files=filelists/ljs_mel_text_val_filelist.txt --dataset-path <데이터셋의 경로>
 >~~~
 >
 > 우선 multiproc 은 gpu개수에 따라서 사용하면 된다.  
