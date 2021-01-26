@@ -170,3 +170,13 @@ export CUDA_VISIBLE_DEVICES=
 python inference.py --tacotron2 <Tacotron2_checkpoint> --waveglow <WaveGlow_checkpoint> --wn-channels 256 --cpu -o output/ -i phrases/phrase.txt
 ~~~
 
+
+
+
+
+
+## 총 정리하자면 우리가 Tacotron2를 학습한 결과  
+~~~
+train_tacotron 데이터셋 2500개, batch_size 16 epochs 250              을 실행하는데 약 15시간 정도가 소요되었고  
+train_waveglow 데이터셋 2500개, batch_size 4  epochs 250 channels 256 을 실행하는데 약 30시간 정도가 소요되었다. 
+~~~   
