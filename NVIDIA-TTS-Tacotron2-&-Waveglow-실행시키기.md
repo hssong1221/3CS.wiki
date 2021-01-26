@@ -181,6 +181,6 @@ train_tacotron 데이터셋 2500개, batch_size 16 epochs 250              을 �
 train_waveglow 데이터셋 2500개, batch_size 4  epochs 250 channels 256 을 실행하는데 약 30시간 정도가 소요되었다. 
 ~~~   
 > 이 파일은 우리가 총 45시간 학습한 오디오 파일과 그래프 이다.  
-@[](https://raw.githubusercontent.com/hssong1221/3CS/main/img/%E1%84%92%E1%85%A1%E1%86%A8%E1%84%89%E1%85%B3%E1%86%B8%E1%84%80%E1%85%A7%E1%86%AF%E1%84%80%E1%85%AA.wav)  
+@[mp3](https://github.com/hssong1221/3CS/blob/main/img/result.mp3)  
 
 >
