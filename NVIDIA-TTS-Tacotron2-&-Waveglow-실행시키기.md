@@ -176,7 +176,7 @@ python inference.py --tacotron2 <Tacotron2_checkpoint> --waveglow <WaveGlow_chec
 ~~~  
 > ## 7. 부연설명  
 >
-> tacotron2와 wavegolw가 학습이 완료되었다면 다음 명령어를 통해서 TTS를 실행할수있다.
+> tacotron2와 waveglow가 학습이 완료되었다면 다음 명령어를 통해서 TTS를 실행할수있다.
 > 
 > ~~~ python
 > python inference.py —tacotron2 ./output/checkpoint_Tacotron2_last.pt —waveglow ./output/checkpoint_WaveGlow_last.pt —wn-channels 256 -o output/ —include-warmup -i phrases/phrase.txt
