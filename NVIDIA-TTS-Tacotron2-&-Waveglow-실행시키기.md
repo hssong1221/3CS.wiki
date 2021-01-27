@@ -187,6 +187,18 @@ python inference.py --tacotron2 <Tacotron2_checkpoint> --waveglow <WaveGlow_chec
 <br/>
 <br/> 
 
+> ## 8. 부연설명  
+>
+> FP16 option 과 FP32 option 의 장단점.
+> |종류|FP16|FP32|
+> |:---|:---:|:---:|
+> |장점|자원사용이 적다|정밀도가 높다|
+> |단점|정밀도가 낮다|자원사용이 높다|
+
+<br/>
+<br/> 
+
+
 ## 총 정리 우리가 Tacotron2를 학습한 결과  
 ~~~
 train_tacotron 데이터셋 2500개, batch_size 16 epochs 250              을 실행하는데 약 15시간 정도가 소요되었고  
