@@ -1,6 +1,6 @@
 Sources : https://github.com/NVIDIA/DeepLearningExamples/tree/master/PyTorch/SpeechSynthesis/Tacotron2
 
-※ 본 게시물은 Ubuntu OS 기반에서 nvidia-docker로 tacotron2를 실행시키는 방법이고 nvidia 홈페이지를 번역한 것에 부연설명을 붙임.
+※ 본 과정은 Ubuntu OS 에서 nvidia-docker로 tacotron2를 실행시키는 방법이고 nvidia 홈페이지를 번역한 것에 부연설명을 붙임.
 
 <br/>
 
@@ -53,13 +53,12 @@ bash scripts/prepare_mels.sh
 <br />
 
 > ## 부연설명  
-> 도커 실행 코드이다.  
+> 도커를 실행시키는 코드이다.  
 > ~~~ 
 > sudo docker exec -ti <컨테이너이름> bash 
 > ~~~   
-> 로 실행해도된다.
 > 
-> 권한 때문에 안되면 sudo 명령어를 앞에 붙여주면된다.
+> 권한 때문에 안되면 sudo 명령어를 앞에 붙여주면 된다.
 > `interactive.sh` script 는 dataset 의 위치를 요구한다.
 
 <br /> 
@@ -78,7 +77,7 @@ bash scripts/train_tacotron2.sh
 > mkdir -p output
 > python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1
 > ~~~   
-> 그렇지만 엔비디아에서 사용한 A100그래픽 카드는 2억원짜리고 우리는 60만원짜리 2070이다. 따라서 저 옵션을 그냥 쓸 수가 없다.
+> 그렇지만 A100 graphic card 같은 좋은 GPU가 아닌 이상 위 코드대로 학습시키기에는 무리가 있다.
 >   
 > ~~~ python
 > mkdir -p output
@@ -86,17 +85,17 @@ bash scripts/train_tacotron2.sh
 >~~~
 >
 > 우선 multiproc 은 gpu개수에 따라서 사용하면 된다.  
-> gpu가 한개면 -m multiproc를 삭제하고 gpu가 두개 이상이면 놔두면된다.  
-> 2070은 VRAM이 8GB이라 배치 사이즈가 16이 가장 적당하고 구글링하다가 발견함
+> gpu가 한개면 -m multiproc를 삭제하고 gpu가 두개 이상이면 그대로 두면 된다.  
+> 2070기준에서는 VRAM이 8GB 이어서 Batch Size는 16이 가장 적당하다.
 >
-> ### dataset-path는 dataset이 있는 경로  ( ./ : 현재디렉토리 )  
-> ### /filelists 폴더에는  ljs_mel_text_train_subset_[625,1250,2500]_filelist.txt 또는 ljs_mel_text_train_filelist.txt 전체(13100)가 있는데 데이터셋 개수이다.   
+> + dataset-path - dataset이 있는 경로  ( ./ : 현재디렉토리 )  
+> + /filelists folder - ljs_mel_text_train_subset_[625,1250,2500]_filelist.txt 또는 ljs_mel_text_train_filelist.txt 전체(13100)가 있는데 데이터셋 개수이다.   
 > 
-> ### epochs - 는 전체 데이터 셋에 대해 forward pass/backward pass 과정을 거친 것을 말함. 즉, 전체 데이터 셋에 대해 한 번 학습을 완료한 상태
-> epochs가 1501이면 전체데이터를 1501번 사용해서 학습을 거치는것이기때문에 gpu가 DGX A100가 아닌이상 많이 낮춰주자 
-> 2070으로 데이터셋 2500개를 250번 돌리는데 15시간 정도 걸림   
+> + epochs - 는 전체 데이터 셋에 대해 forward pass/backward pass 과정을 거친 것을 말함. 즉, 전체 데이터 셋에 대해 한 번 학습을 완료한 상태이다.
+> epochs가 1501이면 전체데이터를 1501번 사용해서 학습을 거치는것이기때문에 자신의 그래픽 카드 수준에 맞춰서 조절하면 된다. 
+> 2070으로 데이터셋 2500개를 250번 돌리는데 15시간 정도 걸렸다.   
 >
-> ### batch size - (bs)는 한 번의 batch마다 주는 데이터 샘플의 size.
+> + batch size - (bs)는 한 번의 batch마다 주는 데이터 샘플의 size.  
 > 메모리의 한계와 속도 저하 때문에 대부분의 경우에는 한 번의 epoch에서 모든 데이터를 한꺼번에 집어넣을 수는 없다.  
 > 그래서 데이터를 나누어서 주게 되는데 이때 몇 번 나누어서 주는가를 iteration, 각 iteration마다 주는 데이터 사이즈를 batch size라고 한다.  
 > 가끔 CUDA out of memory 오류가 생길때도 있는데 이럴때는 batch size를 줄여본다음에 다시 돌려보자  
@@ -124,7 +123,7 @@ bash scripts/train_waveglow.sh
 손실 값이 결과 섹션의 표에 나열된 값과 비교 가능한지 확인합니다.
 양측의 모델에 대해, 손실 값을 `./output/nvlog.json` log file 에 저장되어집니다.  
 
-> ## 6. 부연설명  
+> ## 부연설명  
 > train_waveglow.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
 >
 > ~~~ python
@@ -139,13 +138,12 @@ bash scripts/train_waveglow.sh
 >  
 >  이 명령어 또한 CUDA out of memory error가 발생할수있다.  
 >  batch_size를 수정해도 오류가 생길수있으니, 채널값을 바꿔주려한다.
->  ### wn-channels은 기울기 소실(vanishing gradients) 이나 차원의 저주 (cures of dimensionality) 같은 문제때문에 미분을 많이해서 정확도가 떨어진대나뭐래나 여튼 정확성을 위해 사용하는것이 채널개수이다.  
+>  + wn-channels - 기울기 소실(vanishing gradients) 이나 차원의 저주 (cures of dimensionality) 같은 문제를 방지하고 정확성을 위해 사용하는 채널의 개수이다.  
+> (관련 사이트)  
 > (https://ganghee-lee.tistory.com/41)  
 > (https://a292run.tistory.com/entry/Residual-blocks-Building-blocks-of-ResNet-1)  
-> (채널 이해하다가 들른 사이트)   
 >       
->     
->  우리는 채널수 512에서 256으로 낮춰줬더니 돌아갔다.
+> 필자의 환경에서는 채널수를 512에서 256으로 낮춰줬더니 돌아갔다.
 
 <br/>
 
@@ -179,7 +177,7 @@ export CUDA_VISIBLE_DEVICES=
 ~~~ python
 python inference.py --tacotron2 <Tacotron2_checkpoint> --waveglow <WaveGlow_checkpoint> --wn-channels 256 --cpu -o output/ -i phrases/phrase.txt
 ~~~  
-> ## 7. 부연설명  
+> ## 부연설명  
 >
 > tacotron2와 waveglow가 학습이 완료되었다면 다음 명령어를 통해서 TTS를 실행할수있다.
 > 
@@ -188,12 +186,12 @@ python inference.py --tacotron2 <Tacotron2_checkpoint> --waveglow <WaveGlow_chec
 > ~~~  
 > 두개의 모델을 학습하였을때 결과를 output폴더를 만들어서 저장했으므로 output폴더에는 pt 파일들이 들어가있을것이다.  
 > 이 pt파일들을 이용해 inference.py를 실행시키면 png파일의 그래프와 phrase.txt 파일안의 내용이 TTS로 변환되어서 wav파일로 나올것이다.  
-> 서버에서 직접 겨로가를 열어보거나 wav파일을 들을 수 없는 환경이라면 scp 명령어를 써서 로컬로 가져오자.
+> 서버에서 직접 열어보거나 wav파일을 들을 수 없는 환경이라면 scp 명령어를 써서 로컬로 가져오자.
 
 <br/>
 <br/> 
 
-> ## 8. 부연설명  
+> ## 부연설명  
 >
 > FP16 option 과 FP32 option 의 장단점.
 > |종류|FP16|FP32|
