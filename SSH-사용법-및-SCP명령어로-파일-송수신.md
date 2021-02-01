@@ -1,6 +1,8 @@
-## SSH(Secure Shell Protocol)
+## SSH(Secure Shell Protocol)  
+_Requirment_  
 서버에는 SSH서버 프로그램이 미리 깔려있어야 한다. 22번 포트도 열려있어야 한다.  
 그래야 클라이언트로 접속이 가능하다.  
+
 SSH를 사용하면 원격으로 서버컴퓨터에 명령을 내릴 수 있다.    
 ssh <서버id>@<서버IP 주소>  
 
@@ -20,5 +22,9 @@ ex) scp lgm@192.168.0.0:/home/lgm/Desktop:regix.txt ./Desktop/math
 scp <파일명> <서버id>@<서버ip>:<보낼 위치>  
 ex) scp regix.txt lgm@192.168.0.0:/home/lgm/Desktop
 
+**파일말고 디렉토리 자체를 옮기고 싶을 때**  
+scp에 -r 옵션을 주면 된다.  
+ex) scp -r regix lgm@192.168.0.0:/home/lgm/Desktop
+***
 
 
