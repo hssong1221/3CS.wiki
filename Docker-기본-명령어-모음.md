@@ -30,5 +30,5 @@
 
 
 
-ctrl + p + q   - 도커를 종료하지않고 컨테이너 나갈떄
-exit 도커까지종료하고 나갈때
+`ctrl + p + q`&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;도커를 종료하지않고 컨테이너 나갈떄  
+`exit`&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;도커까지종료하고 나갈때
