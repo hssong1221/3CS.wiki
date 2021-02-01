@@ -6,7 +6,8 @@
 박준영 / Moris0712  
 ***
 nvidia github을 보고 TTS을 해보기 위해 노력한 것들 모음  
-This is a collection of things that we tried to do TTS after watching Nvidia github.
+This is a collection of things that we tried to do TTS after watching Nvidia github.  
+제발 타코트론은 사서 드세요.  수많은 뻘 짓과 뇌절 속에서 찾아낸 알짜배기 정보들 지금 만나보세요.
 
 ***
 서버 컴퓨터  
