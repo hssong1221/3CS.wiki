@@ -22,10 +22,19 @@ Nvidia-Docker는 docker container 내에서 NVIDIA GPU를 이용할 수 있도�
    [NVIDIA Turing](https://www.nvidia.com/en-us/geforce/turing/) 혹은  
    [NVIDIA Ampere architecture](https://www.nvidia.com/en-us/data-center/nvidia-ampere-gpu-architecture/) 가 필요하다.  
 ## Nvidia Driver 설치  
-  
+
+`sudo lshw -C display`  
+코드를 입력하면 설치된 그래픽카드가 뜬다.  
+`ubuntu-drivers devices`  
+추천드라이버 종류가 뜬다.  
+`ubuntu-drivers autoinstall`  
+자동설치로 최신버전을 설치해도 되고 특정 버전을 원한다면  
+`sudo apt-get install nvidia-driver-430`  
+이런식으로 버전이름을 찾아서 설치할수도 있다.
 ## Docker설치  
   
 ## Nvidia Docker 설치  
+
 
 **사전설정**    
 Nvidia-container-runtime 이라는 패키지를 설치하는 것으로 도커 컨테이너에서 nvidia-gpu 자원을 사용할 수있다.  
