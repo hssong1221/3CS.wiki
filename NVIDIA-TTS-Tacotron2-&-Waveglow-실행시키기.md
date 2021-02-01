@@ -1,14 +1,15 @@
 Sources : https://github.com/NVIDIA/DeepLearningExamples/tree/master/PyTorch/SpeechSynthesis/Tacotron2
 
-※ 본 게시물은 우분투OS 기반으로 nvidia-docker로 tacotron2를 실행시키는 방법이고 원문 nvidia 홈페이지를 번역한것에 부연설명을 붙임.
-
-준비:
-1. 우분투OS 환경이 준비되어있어야한다. 
-2. docker가 설치되어있어야하고 docker에 [nvidia-docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker)가 설치되어야한다. → [nvidia 도커설치](https://github.com/hssong1221/3CS/wiki/Nvidia---Docker)
-3. [Pytorch](https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/running.html#running)가 설치되어있어야한다.
+※ 본 게시물은 Ubuntu OS 기반에서 nvidia-docker로 tacotron2를 실행시키는 방법이고 nvidia 홈페이지를 번역한 것에 부연설명을 붙임.
 
 <br/>
-<br/>   
+
+## Requirement  
+1. Ubuntu OS 가 설치 되어있어야 한다. 
+2. Docker가 설치되어 있어야 하고 Docker에 [nvidia-docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker)를 설치해야한다.
+3. [Pytorch](https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/running.html#running)를 설치 해야 한다.  
+
+<br/>
 
 ## How to Start Tacotron2  
 
@@ -19,8 +20,7 @@ cd DeepLearningExamples/PyTorch/SpeechSynthesis/Tacotron2
 ~~~  
 
 **2. 데이터셋을 다운로드 받고 전처리(데이터 파일 압축해제)를 진행한다.**  
-`./scripts/prepare_dataset.sh` script 를 사용하여 데이터셋 에 대한 학습 , 전처리 , 그리고 검증을 자동적으로 실시한다.  
-다음 코드를 이용해 진행한다.
+`./scripts/prepare_dataset.sh` 파일을 사용하여 데이터셋 에 대한 학습 , 전처리 , 그리고 검증을 자동적으로 실시한다.  
 ~~~
 bash scripts/prepare_dataset.sh
 ~~~
@@ -39,7 +39,20 @@ container image를 build 한 이후, 다음 명령어를 통해 interactive CLI 
 ~~~
 bash scripts/docker/interactive.sh
 ~~~  
-> ## 4. 부연설명  
+
+<br/> 
+Tacotron2 를 학습시키기 위해 dataset 를 전처리 해야 한다면 `./scripts/prepare_mels.sh` 를 사용하시면 됩니다:   
+ 
+**데이터 전처리**    
+~~~
+bash scripts/prepare_mels.sh
+~~~
+
+전처리된 mel-Spectrogram 은 `./LJSpeech-1.1/mels` directory에 저장되어진다.
+
+<br />
+
+> ## 부연설명  
 > 도커 실행 코드이다.  
 > ~~~ 
 > sudo docker exec -ti <컨테이너이름> bash 
@@ -47,17 +60,9 @@ bash scripts/docker/interactive.sh
 > 로 실행해도된다.
 > 
 > 권한 때문에 안되면 sudo 명령어를 앞에 붙여주면된다.
-> `interactive.sh` script 는 dataset 의 위치를 요구한다.  
+> `interactive.sh` script 는 dataset 의 위치를 요구한다.
 
-<br/> 
-Tacotron2 를 학습시키기 위해 dataset 를 전처리 해야 한다면,  `./scripts/prepare_mels.sh` script 를 사용하시면 됩니다:   
- 
-**데이터 전처리**    
-~~~
-bash scripts/prepare_mels.sh
-~~~
-
-전처리된 멜스펙토그램은 `./LJSpeech-1.1/mels` directory에 저장되어진다.
+<br /> 
 
 **5. 학습을 시작합니다.**  
 Tacotron 2 학습을 하기 위해서는, 다음의 코드를 입력하면 됩니다:
@@ -66,7 +71,7 @@ Tacotron 2 학습을 하기 위해서는, 다음의 코드를 입력하면 됩�
 bash scripts/train_tacotron2.sh
 ~~~  
 
-> ## 5. 부연설명  
+> ## 부연설명  
 > train_tacotron2.sh 파일을 보면은 다음과 같이 작성되어있을것이다.  
 >   
 > ~~~ python
