@@ -77,7 +77,7 @@ bash scripts/train_tacotron2.sh
 > mkdir -p output
 > python -m multiproc train.py -m Tacotron2 -o ./output/ -lr 1e-3 --epochs 1501 -bs 48 --weight-decay 1e-6 --grad-clip-thresh 1.0 --cudnn-enabled --log-file nvlog.json --anneal-steps 500 1000 1500 --anneal-factor 0.1
 > ~~~   
-> 그렇지만 A100 graphic card 같은 좋은 GPU가 아닌 이상 위 코드대로 학습시키기에는 무리가 있다.
+> 그렇지만 A100 graphic card(한화 약 2억원)같은 좋은 GPU가 아닌 이상 위 코드대로 학습시키기에는 무리가 있다.
 >   
 > ~~~ python
 > mkdir -p output
