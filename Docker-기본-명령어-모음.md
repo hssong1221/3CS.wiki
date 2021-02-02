@@ -12,7 +12,7 @@
 > ObjectFile :  호스트의 공유 디렉터리  
 > HostFile : 컨테이너의 공유 디렉터리   
 >> #### v옵션 
->> `docker run -it --rm --name 3cs -v /Users/bagjun-yeong:/workspace/aaa/bbb nginx /bin/bash`  
+>> `docker run -it --name 3cs -v /Users/bagjun-yeong:/workspace/aaa/bbb nginx /bin/bash`  
 >>  
 >> 호스트의 특정 디렉토리(/Users/bagjun-yeong)를 컨테이너(/workspace/aaa/bbb)에 마운트 하는것  
 >> 3cs란 컨테이너 내부에 workspace/aaa/bbb 디렉토리에는 /Users/bagjun-yeong가 있다는것이다.  
