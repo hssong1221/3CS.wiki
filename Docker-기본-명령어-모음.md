@@ -21,7 +21,7 @@
 >> <img src="https://github.com/hssong1221/3CS/blob/main/img/%E1%84%89%E1%85%B0%E1%86%AF.png" width="900px" height="120px" title="px(픽셀) 크기 설정" alt="쉘"></img><br/>  
 >> 컨테이너 내부의 workspace/aaa/bbb 안에는 이렇다
 >> <img src="https://github.com/hssong1221/3CS/blob/main/img/%E1%84%8F%E1%85%A5%E1%86%AB%E1%84%90%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%82%E1%85%A5.png" width="900px" height="120px" title="px(픽셀) 크기 설정" alt="쉘"></img><br/> 
-
+>
 > bin/bash : 컨테이너가 시작할 때 bash 쉘을 사용하겠다는 뜻  
 > 
 > 터미널 처럼 사용하려면 적어도 옵션을 이렇게 줘야한다  
