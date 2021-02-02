@@ -91,7 +91,7 @@ bash scripts/train_tacotron2.sh
 > + dataset-path - dataset이 있는 경로  ( ./ : 현재디렉토리 )  
 > + /filelists folder - ljs_mel_text_train_subset_[625,1250,2500]_filelist.txt 또는 ljs_mel_text_train_filelist.txt 전체(13100)가 있는데 데이터셋 개수이다.   
 > 
-> + epochs - 는 전체 데이터 셋에 대해 forward pass/backward pass 과정을 거친 것을 말함. 즉, 전체 데이터 셋에 대해 한 번 학습을 완료한 상태이다.
+> + epochs - 전체 데이터 set에 대해 forward pass/backward pass 과정을 거친 것을 말함. 즉, 전체 데이터 셋에 대해 한 번 학습을 완료한 상태이다.
 > epochs가 1501이면 전체데이터를 1501번 사용해서 학습을 거치는것이기때문에 자신의 그래픽 카드 수준에 맞춰서 조절하면 된다. 
 > 2070으로 데이터셋 2500개를 250번 돌리는데 15시간 정도 걸렸다.   
 >
