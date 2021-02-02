@@ -10,7 +10,7 @@ This is a collection of things that we tried to do TTS after watching Nvidia git
 제발 타코트론은 사서 드세요.  수많은 뻘 짓과 뇌절 속에서 찾아낸 알짜배기 정보들 지금 만나보세요.  
 ***
 # sudo reboot  
-잘 안돼면 재부팅 하자!
+잘 안되면 재부팅 하자!
 
 ***
 서버 컴퓨터  
