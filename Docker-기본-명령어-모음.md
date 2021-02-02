@@ -11,7 +11,7 @@
 > -v /ObjectFile:/HostFile  
 > ObjectFile :  호스트의 공유 디렉터리  
 > HostFile : 컨테이너의 공유 디렉터리   
->> #### v옵션에 대한 부가설명  
+>> #### v옵션 
 >> `docker run -it --rm --name 3cs -v /Users/bagjun-yeong:/workspace/aaa/bbb nginx /bin/bash`  
 >>  
 >> 호스트의 특정 디렉토리(/Users/bagjun-yeong)를 컨테이너(/workspace/aaa/bbb)에 마운트 하는것  
@@ -24,6 +24,17 @@
 >>  
 >> 컨테이너내의 /workspace/aaa/bbb 디렉토리는 호스트의 /Users/bagjun-yeong 디렉토리와 완전히 같은 디렉토리가 되는것
 >>  
+>> #### w옵션  
+>> -w=""    
+>> 혹은  
+>> --workdir=””  
+>> 컨테이너 안의 프로세스가 실행될 디렉터리를 설정한다.    
+>>   
+>> `docker run -it --rm --name 3cs -v /Users/bagjun-yeong:/workspace/aaa/bbb -w="/workspace/aaa/bbb" nginx /bin/bash`   
+>> 컨테이너내의 /workspace/aaa/bbb 디렉토리는 호스트의 /Users/bagjun-yeong 디렉토리인데 컨테이너를 실행하면 거기서 부터 시작한다.
+>>
+>> v옵션이나 w옵션은 직접 해봐야 이해가 갈듯 
+> 
 > bin/bash : 컨테이너가 시작할 때 bash 쉘을 사용하겠다는 뜻  
 > 
 > 터미널 처럼 사용하려면 적어도 옵션을 이렇게 줘야한다  
