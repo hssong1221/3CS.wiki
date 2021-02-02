@@ -9,7 +9,7 @@
 > 
 > -v /objectFile:/HostFile 
 >
-> bin/bash : 컨테이너가 시작할 때 마다 bash 쉘을 사용하겠다는 뜻  
+> bin/bash : 컨테이너가 시작할 때 bash 쉘을 사용하겠다는 뜻  
 > 
 > 터미널 처럼 사용하려면 적어도 옵션을 이렇게 줘야한다  
 > `docker run -it <이미지이름> bin/bash`  
