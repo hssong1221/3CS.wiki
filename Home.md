@@ -1,7 +1,7 @@
 # Welcome to the 3CS wiki!
 
 ## 한양대 에리카 캡스톤 팀  
-송현수 / hssong1221  (노예부리기마스터)  
+송현수 / hssong1221  (롱땡이마스터)  
 이종민 / SAVZAK  (척척석사)  
 박준영 / Moris0712  (도커마스터)  
 ***
